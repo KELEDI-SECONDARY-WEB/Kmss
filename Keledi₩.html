@@ -1,0 +1,2515 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keledi Secondary School</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #800000;
+            --gold: #D4AF37;
+            --light-gold: #F1E5AC;
+            --white: #FFFFFF;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--maroon);
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--maroon);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            background-color: var(--MAROON);
+            border-radius: 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            overflow: hidden;
+            border: 3px solid var(--maroon);
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo-subtext {
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            background-color: var(--gold);
+            color: var(--maroon);
+        }
+        
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('20250830_195040.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--maroon);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--maroon);
+            margin: 0 10px;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--gold);
+            color: var(--maroon);
+            border-color: var(--gold);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--maroon);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-light {
+            background-color: var(--white);
+        }
+        
+        .section-gray {
+            background-color: var(--light-gray);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--gold);
+            margin: 15px auto;
+        }
+        
+        .section-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--maroon);
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            margin-bottom: 15px;
+        }
+        
+        /* News Section */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 2fr));
+            gap: 30px;
+        }
+        
+        .news-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .news-img {
+            height: 200px;
+            background-color: var(--white);
+            display: grid;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 2rem;
+        }
+        
+        .news-content {
+            padding: 20px;
+        }
+        
+        .news-date {
+            color: var(--maroon);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--gold);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--gold);
+            color: var(--maroon);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        /* Page Content Styles */
+        .page-content {
+            min-height: 60vh;
+            padding: 40px 0;
+        }
+        
+        .page-header {
+            background-color: var(--light-gray);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            color: var(--white);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .sidebar {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .sidebar h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold);
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar ul li a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 8px 10px;
+            border-radius: 4px;
+        }
+        
+        .sidebar ul li a:hover {
+            background-color: var(--maroon);
+            color: var(--white);
+        }
+        
+        .main-content {
+            padding: 20px;
+        }
+        
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .staff-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .staff-img {
+            height: 250px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--maroon);
+            overflow: hidden;
+        }
+        
+        .staff-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .staff-content {
+            padding: 20px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+        }
+        
+        .uniform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .uniform-item {
+            text-align: center;
+        }
+        
+        .uniform-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .speech-container {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 30px;
+            position: relative;
+        }
+        
+        .speech-container:before {
+            content: '"';
+            font-size: 80px;
+            color: var(--gold);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+        
+        .speech-signature {
+            text-align: right;
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--maroon);
+            font-weight: 600;
+        }
+        
+        .slideshow {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active {
+            opacity:1;
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: light-gray;
+            padding: 30px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .nav-toggle {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+                width: 100%;
+            }
+            
+            nav.active ul {
+                flex-direction: column;
+            }
+            
+            nav.active ul li {
+                margin: 10px 0;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slideshow {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+ <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <img src="20250830_195040.jpg" alt="School Emblem">
+                </div>
+                <div>
+                    <div class="logo-text">Keledi Secondary School</div>
+                    <div class="logo-subtext">BOITSHOKO KE PHENYO</div>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home-page" class="active">Home</a></li>
+                    <li><a href="#about-page">About</a></li>
+                    <li><a href="#academics-page">Academics</a></li>
+                    <li><a href="#administration-page">Administration</a></li>
+                    <li><a href="#admissions-page">Admissions</a></li>
+                    <li><a href="#news-page">News & Events</a></li>
+                    <li><a href="#gallery-page">Gallery</a></li>
+                    <li><a href="#contact-page">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area - This will change based on the page -->
+    <main id="main-content">
+        <!-- Home Page Content -->
+        <div id="home-page" class="page-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container hero-content">
+                    <h1>Welcome to Keledi Secondary School</h1>
+                    <p>Where we nurture academic excellence, character development, and future leaders</p>
+                    
+                    <div>
+                     
+                        <a href="#about-page" class="btn">LEARN MORE</a>                                        
+                </div>
+            </section>
+
+            <!-- Slideshow Section -->
+            <section class="section section-light">
+                <div class="container">
+                    <div class="slideshow">
+                        <div class="slide active" style="background-image: url('IMG-20250723-WA0021.jpg');">
+                            <div class="slide-content">
+                                <h2>OUR 2025 CANDIDATES</h2>
+                                <p>PUTTING IT ALL ON THEIR LAST LAP</p>
+                            </div>
+                        </div>
+                        <div class="slide" style="background-image: url('IMG-20250726-WA0015.jbg');">
+                            <div class="slide-content">
+                                <h2>Excellence in Sports</h2>
+                                <p>Developing well-rounded individuals through athletics</p>
+                            </div>
+                        </div>
+                        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');">
+                            <div class="slide-content">
+                                <h2>Science & Innovation</h2>
+                                <p>Hands-on learning in our modern laboratories</p>
+                            </div>
+                        </div>
+                        <div class="slide" style="IMG-20250803-WA0015(2).jpg">
+                            <div class="slide-content">
+                                <h2>Environmental Club</h2>
+                                <p>Making a difference in our community and beyond</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="section-title">About Our School</h2>
+                    <p class="section-content">
+                        Keledi Secondary School is committed to providing quality education that nurtures academic excellence, 
+                        character development, and lifelong learning. Our dedicated staff and modern facilities create an 
+                        environment where students can thrive and achieve their full potential.
+                    </p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Academic Excellence</h3>
+                            <p>Our students consistently achieve outstanding results in national examinations with a 85% pass rate.</p>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Qualified Teachers</h3>
+                            <p>Our dedicated staff are highly qualified and committed to student success.</p>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">                               
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3>Environmental Club</h3>
+                            <p>We consistently participate in taking care of our environment and conserving nature.</p>
+                        </div>
+                            
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-futbol"></i>
+                            </div>
+                            <h3>Sports & Arts</h3>
+                            <p>We offer a wide range of extracurricular activities to develop well-rounded individuals.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- News Section -->
+            <section class="section section-gray">
+                <div class="container">
+                    <h2 class="section-title">Latest News & Events</h2>
+                    
+                    <div class="news-grid">
+                        <div class="news-card">
+                            <div class="news-img">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="news-content">
+                                <span class="news-date">October 15, 2023</span>
+                                <h3>Academic Achievements</h3>
+                                <p>Our students won multiple awards in both sports & academic competitions.</p>
+                                <a href="#news-page" class="btn">Read More</a>
+                            </div>
+                        </div>
+                        
+                        <div class="news-card">
+                            <div class="news-img">
+                                <img src="IMG-20250803-WA0015 (2).jpg" alt="manje">                               
+                            </div>
+                            <div class="news-content">
+                                <span class="news-date">October 10, 2023</span>
+                                <h3>Environmental Club</h3>
+                                <p>Our Environmental Club made an impact in our community by preventing pollution and planting trees.</p>
+                                <a href="#news-page" class="btn">Learn More</a>
+                            </div>
+                        </div>
+                        
+                        <div class="news-card">
+                            <div class="news-img">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="news-content">
+                                <span class="news-date">October 5, 2023</span>
+                                <h3>Upcoming Events</h3>
+                                <p>Annual Cultural Day and Sports Tournament scheduled for next month.</p>
+                                <a href="#news-page" class="btn">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section class="section section-light">
+                <div class="container">
+                    <h2 class="section-title">Begin Your Journey With Us</h2>
+                    <p class="section-content">
+                        Applications for the 2025 academic year are now open. Join our community of learners and leaders.
+                    </p>
+                    <div styl
+                       
+                        <a href="#apply" class="btn">Apply Now</a>
+                        
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page Content -->
+        <div id="about-page" class="page-content" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>About Our School</h1>
+                    <p>Learn about our history, mission, and values</p>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="content-grid">
+                    <div class="sidebar">
+                        <h3>About Us</h3>
+                        <ul>
+                            <li><a href="#history">Our History</a></li>
+                            <li><a href="#mission">Mission & Vision</a></li>
+                            <li><a href="#values">Our Values</a></li>
+                            <li><a href="#principal">Principal's Message</a></li>
+                            <li><a href="#facilities">Facilities</a></li>
+                            <li><a href="#achievements">Achievements</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="main-content">
+                        <section id="history">
+                            <h2>Our History</h2>
+                            <p>Keledi Secondary School was established in 1984 with a vision to provide quality education to the community. Starting with just a few students and teachers, we have grown to become one of the leading educational institutions in the region.</p>
+                            <p>Over the years, we have maintained a tradition of academic excellence while adapting to the changing educational landscape. Our alumni have gone on to excel in various fields, making significant contributions to society.</p>
+                        </section>
+
+                        <section id="mission" style="margin-top: 40px;">
+                            <h2>Mission & Vision</h2>
+                            <h3>Our Mission</h3>
+                            <p>To provide a holistic education that develops students intellectually, physically, emotionally, and socially, preparing them for future challenges and opportunities.</p>
+                            
+                            <h3>Our Vision</h3>
+                            <p>To be a center of academic excellence that nurtures future leaders and responsible citizens who contribute positively to society.</p>
+                        </section>
+
+                        <section id="values" style="margin-top: 40px;">
+                            <h2>Our Values</h2>
+                            <div class="features">
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <h3>Excellence</h3>
+                                    <p>We strive for excellence in all aspects of education and personal development.</p>
+                                </div>
+                                
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-handshake"></i>
+                                    </div>
+                                    <h3>Integrity</h3>
+                                    <p>We uphold the highest standards of integrity and ethical behavior.</p>
+                                </div>
+                                
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h3>Community</h3>
+                                    <p>We foster a sense of community and collaboration among students, staff, and parents.</p>
+                                </div>
+                                
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-leaf"></i>
+                                    </div>
+                                    <h3>Sustainability</h3>
+                                    <p>We promote environmental awareness and sustainable practices.</p>
+                                    <p>BOITSHOKO KE PHENYO</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="principal" style="margin-top: 40px;">
+                            <h2>Principal's Message</h2>
+                            <div class="speech-container">
+                                <p>It is with great pleasure that I welcome you to Keledi Secondary School, an institution dedicated to academic excellence and character development.</p>
+                                <p>For nearly four decades, our school has been a beacon of quality education in our community. We believe in nurturing not only the intellectual capabilities of our students but also their moral, social, and physical development.</p>
+                                <p>Our dedicated team of educators works tirelessly to create a learning environment that is both challenging and supportive. We recognize that each student is unique, with their own talents and potential, and we strive to provide opportunities for all to excel.</p>
+                                <p>At Keledi, we emphasize the importance of discipline, respect, and responsibility. These values, combined with our rigorous academic program, prepare our students for success in further education and in life.</p>
+                                <p>I invite you to explore our website to learn more about our programs, facilities, and the vibrant school community that makes Keledi Secondary School a special place to learn and grow.</p>
+                                <div class="speech-signature">
+                                    <p>Mr. HB Mautle</p>
+                                    <p>Principal</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="facilities" style="margin-top: 40px;">
+                            <h2>Our Facilities</h2>
+                            <p>Keledi Secondary School boasts state-of-the-art facilities designed to enhance the learning experience:</p>
+                            <ul style="margin-left: 20px; margin-top: 15px;">
+                                <li>Modern science laboratories</li>
+                                <li>Well-stocked library with digital resources</li>
+                                <li>Computer lab with internet access</li>
+                                <li>Sports fields and gymnasium</li>
+                                <li>Art and music rooms</li>
+                                <li>Auditorium for performances and gatherings</li>
+                            </ul>
+                        </section>
+
+                        <section id="achievements" style="margin-top: 40px;">
+                            <h2>Our Achievements</h2>
+                            <p>We are proud of our students' accomplishments:</p>
+                            <ul style="margin-left: 20px; margin-top: 15px;">
+                                <li>Consistent 80% pass rate in national examinations</li>
+                                <li>Multiple awards in both sports and academic competitions</li>
+                                <li>Recognition for community service initiatives</li>
+                                <li>Environmental awards for sustainability projects</li>
+                                <li>Outstanding performances in cultural events</li>
+                            </ul>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academics Page Content -->
+        <div id="academics-page" class="page-content" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Academics</h1>
+                    <p>Our curriculum and academic programs</p>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="content-grid">
+                    <div class="sidebar">
+                        <h3>Academics</h3>
+                        <ul>
+                            <li><a href="#curriculum">Curriculum</a></li>
+                            <li><a href="#departments">Departments</a></li>
+                            <li><a href="#programs">Academic Programs</a></li>
+                            <li><a href="#timetable">Class Timetable</a></li>
+                            <li><a href="#assessment">Assessment</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="main-content">
+                        <section id="curriculum">
+                            <h2>Our Curriculum</h2>
+                            <p>Keledi Secondary School offers a comprehensive curriculum designed to meet the needs of all students and prepare them for higher education and future careers.</p>
+                            <p>Our curriculum is aligned with national education standards while incorporating innovative teaching methods and technologies to enhance learning outcomes.</p>
+                        </section>
+
+                        <section id="departments" style="margin-top: 40px;">
+                            <h2>Academic Departments</h2>
+                            <div class="features">
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-flask"></i>
+                                    </div>
+                                    <h3>Sciences</h3>
+                                    <p>Mathematics, Physics, Chemistry & Life Sciences</p>
+                                </div>
+                                
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                    <h3>Humanities</h3>
+                                    <p>Languages, History & Geography</p>
+                                </div>
+                                
+                                <div class="feature">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-paint-brush"></i>
+                                    </div>
+                                    <h3>Creative Arts</h3>
+                                    <p>Life Orientation & Creative Arts</p>
+                                </div>                            
+                            </div>
+                        </section>
+
+                        <section id="programs" style="margin-top: 40px;">
+                            <h2>Academic Programs</h2>
+                            <p>We offer a variety of programs to cater to different interests and abilities:</p>
+                            
+                            <h3>Core Academic Program</h3>
+                            <p>Our core program includes all compulsory subjects as required by the national curriculum, ensuring students receive a well-rounded education.</p>
+                            
+                            <h3>Advanced Placement</h3>
+                            <p>For high-achieving students, we offer advanced courses that provide university-level content and challenges.</p>
+                            
+                            <h3>Support Programs</h3>
+                            <p>Additional support is available for students who need help in specific subject areas, ensuring no student is left behind.</p>
+                        </section>
+
+                        <section id="timetable" style="margin-top: 40px;">
+                            <h2>Class Timetable</h2>
+                            <p>Our school operates from Monday to Friday, 7:30 AM to 2:30 PM. Each school day consists of:</p>
+                            <ul style="margin-left: 20px; margin-top: 15px;">
+                                <li>7 periods of 45 minutes each</li>
+                                <li>School Start: 07:45 AM</li>                                
+                                <li>Lunch break: 10:20 AM - 11:05 PM</li>
+                                <li>After-school : 2:30 PM </li>
+                            </ul>
+                        </section>
+
+                        <section id="assessment" style="margin-top: 40px;">
+                            <h2>Assessment & Evaluation</h2>
+                            <p>We use a variety of assessment methods to evaluate student progress:</p>
+                            <ul style="margin-left: 20px; margin-top: 15px;">
+                                <li>Continuous assessment through classwork and homework</li>
+                                <li>Termly examinations</li>
+                                <li>Project-based assessments</li>
+                                <li>Practical assessments for science and arts subjects</li>
+                            </ul>
+                            <p>Progress reports are issued to parents at the end of each term, and parent-teacher meetings are held every term.</p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Administration Page Content -->
+        <div id="administration-page" class="page-content" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Administration</h1>
+                    <p>Our school leadership and management</p>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="content-grid">
+                    <div class="sidebar">
+                        <h3>Administration</h3>
+                        <ul>
+                            <li><a href="#management">Management Team</a></li>
+                            <li><a href="#governance">School Governance</a></li>
+                            <li><a href="#policies">School Policies</a></li>
+                            <li><a href="#staff">Teaching Staff</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="main-content">
+                        <section id="management">
+                            <h2>Management Team</h2>
+                            <p>Our school is led by a team of experienced educators and administrators committed to providing quality education.</p>
+                            
+                            <div class="staff-grid">
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=HB+Mautle&font=montserrat" alt="Mr. HB Mautle">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Mr. HB Mautle</h3>
+                                        <p><strong>Principal</strong></p>
+                                        <p>M.Ed Educational Leadership</p>
+                                        <p>15+ years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Molokwane&font=montserrat" alt="Mr Molokwane">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Mr Molokwane</h3>
+                                        <p><strong>Deputy Principal</strong></p>
+                                        <p>M.Ed Educational Leadership</p>
+                                        <p>12 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Molemane+A.S&font=montserrat" alt="Mr. Molemane A.S">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Mr. Molemane A.S</h3>
+                                        <p><strong>SMT Member</strong></p>
+                                        <p>B.Ed Mathematics</p>
+                                        <p>10 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Mohulatsi+S&font=montserrat" alt="Mam Mohulatsi S">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Mam Mohulatsi S</h3>
+                                        <p><strong>Educator</strong></p>
+                                        <p>B.Ed Languages</p>
+                                        <p>8 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Mokwena&font=montserrat" alt="Mam Mokwena">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Mam Mokwena</h3>
+                                        <p><strong>SGB Chairperson</strong></p>
+                                        <p>Community Representative</p>
+                                        <p>Setswana Teacher</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Segolabeng+O.F&font=montserrat" alt="Mr Segolabeng O.F">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Mr Segolabeng O.F</h3>
+                                        <p><strong>UNION Representative</strong></p>
+                                        <p>B.Ed Mathematis</p>
+                                        <p>9 years experience</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="governance" style="margin-top: 40px;">
+                            <h2>School Governance</h2>
+                            <p>Keledi Secondary School is governed by a School Governing Body consisting of:</p>
+                            <ul style="margin-left: 20px; margin-top: 15px;">
+                                <li>School Principal</li>
+                                <li>Elected parent representatives</li>
+                                <li>Elected teacher representatives</li>
+                                <li>Non-teaching staff representative</li>
+                                <li>Elected student representatives (for high schools)</li>
+                            </ul>
+                            <p>The SGB meets monthly to review school performance, set strategic direction, and ensure compliance with educational standards and regulations.</p>
+                        </section>
+
+                        <section id="policies" style="margin-top: 40px;">
+                            <h2>School Policies</h2>
+                            <p>We have established comprehensive policies to ensure a safe and productive learning environment:</p>
+                            
+                            <h3>Code of Conduct</h3>
+                            <p>Our code of conduct outlines expectations for student behavior, emphasizing respect, responsibility, and integrity.</p>
+                            
+                            <h3>Attendance Policy</h3>
+                            <p>Regular attendance is mandatory. Parents must inform the school of any absences, and excessive absenteeism may require a meeting with school administration.</p>
+                            
+                            <h3>Anti-Bullying Policy</h3>
+                            <p>We have a zero-tolerance policy for bullying in any form. All reports of bullying are thoroughly investigated and addressed.</p>
+                            
+                            <h3>Uniform Policy</h3>
+                            <p>Students are required to wear the school uniform at all times, maintaining a neat and tidy appearance.</p>
+                            
+                            <h3>ICT Policy</h3>
+                            <p>Guidelines for responsible use of technology and internet resources within the school environment.</p>
+                        </section>
+
+                        <section id="staff" style="margin-top: 40px;">
+                            <h2>Teaching Staff</h2>
+                            <p>Our teaching staff are highly qualified professionals dedicated to student success:</p>
+                            
+                            <div class="staff-grid">
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Sekudu+D.J&font=montserrat" alt="Mr Sekudu D.J">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Mr Sekudu D.J</h3>
+                                        <p><strong>Life Sciences Teacher</strong></p>
+                                        <p>Environmental Club Founder</p>
+                                        <p>M.Sc Biology, B.Ed</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Mokone&font=montserrat" alt="Mr Mokone">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Mr Mokone</h3>
+                                        <p><strong>LO Teacher</strong></p>
+                                        <p>B.Ed LO</p>
+                                        <p>7 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Mokgadi&font=montserrat" alt="Ms Mokgadi">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Ms Mokgadi</h3>
+                                        <p><strong>Receptionist</strong></p>
+                                        <p>Office Administration</p>
+                                        <p>5 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Sefora&font=montserrat" alt="Ms Sefora">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Ms Sefora</h3>
+                                        <p><strong>Chairperson & Teacher</strong></p>
+                                        <p>B.Ed Life Sciences&LO Sciences</p>
+                                        <p>11 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Khunou&font=montserrat" alt="Ms Khunou">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Ms Khunou</h3>
+                                        <p><strong>Language Specialist</strong></p>
+                                        <p>M.A Linguistics, B.Ed</p>
+                                        <p>14 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Mauwane&font=montserrat" alt="Mr Mauwane">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Mr Mauwane</h3>
+                                        <p><strong>Afrikaans Teacher</strong></p>
+                                        <p>Afrikaans B.Ed</p>
+                                        <p>9 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Rakabe&font=montserrat" alt="Ms Rakabe">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Ms Rakabe</h3>
+                                        <p><strong>EMS Teacher</strong></p>
+                                        <p>B.Ed EMS</p>
+                                        <p>6 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Kgosi&font=montserrat" alt="Ms Kgosi">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Ms Kgosi</h3>
+                                        <p><strong>Setswana Teacher</strong></p>
+                                        <p>B.Ed Setswana</p>
+                                        <p>8 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Sebia&font=montserrat" alt="Ms Sebia">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Ms Sebia</h3>
+                                        <p><strong>Mathlit Teacher</strong></p>
+                                        <p>B.Com Mathlit</p>
+                                        <p>7 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Modisane&font=montserrat" alt="Ms Modisane">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Ms Modisane</h3>
+                                        <p><strong>English Teacher</strong></p>
+                                        <p>B.A English, PGCE</p>
+                                        <p>10 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Magome&font=montserrat" alt="Ms Magome">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Ms Magome</h3>
+                                        <p><strong>History Teacher</strong></p>
+                                        <p>B.A History, B.Ed</p>
+                                        <p>5 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Sphamla&font=montserrat" alt="Ms Sphamla">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Ms Sphamla</h3>
+                                        <p><strong>Engish and Geography Teacher</strong></p>
+                                        <p>B.Com Eng&Geo</p>
+                                        <p>6 years experience</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="staff-card">
+                                    <div class="staff-img">
+                                        <img src="https://placehold.co/300x400/800000/FFFFFF?text=Mogobye&font=montserrat" alt="Mr Mogobye">
+                                    </div>
+                                    <div class="staff-content">
+                                        <h3>Mr Mogobye</h3>
+                                        <p><strong>Setswana Teacher</strong></p>
+                                        <p>B.Ed Setswana</p>
+                                        <p>8 years experience</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admissions Page Content -->
+        <div id="admissions-page" class="page-content" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Admissions</h1>
+                    <p>Join our community of learners</p>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="content-grid">
+                    <div class="sidebar">
+                        <h3>Admissions</h3>
+                        <ul>
+                            <li><a href="#process">Admission Process</a></li>
+                            <li><a href="#requirements">Requirements</a></li>
+                            <li><a href="#dates">Important Dates</a></li>
+                            <li><a href="#fees">Fee Structure</a></li>
+                            <li><a href="#uniform">Uniform</a></li>                            
+                            <li><a href="#apply">Apply Now</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="main-content">
+                        <section id="process">
+                            <h2>Admission Process</h2>
+                            <p>We welcome applications from students who are committed to academic excellence and personal growth. Our admission process is designed to identify students who will thrive in our learning environment.</p>
+                            
+                            <h3>Steps for Admission</h3>
+                            <ol style="margin-left: 20px; margin-top: 15px;">
+                                <li>Submit a completed application form with required documents</li>
+                                <li>Attend an entrance assessment (if applicable)</li>                                
+                                <li>Receive admission decision</li>
+                                <li>Complete registration and payment process at school Reception</li>
+                            </ol>
+                        </section>
+
+                        <section id="requirements" style="margin-top: 40px;">
+                            <h2>Admission Requirements</h2>
+                            <p>To be considered for admission, applicants must provide the following documents:</p>
+                            <ul style="margin-left: 20px; margin-top: 15px;">
+                                <li>Completed application form</li>
+                                <li>Copy of learner's birth certificate</li>
+                                <li>Parent ID Copy (Certified)</li>
+                                <li>Most recent school report</li>
+                                <li>Transfer letter from previous school</li>
+                                <li>Proof of Residence</li>
+                                <li>Two passport-sized photographs</li>
+                                
+                            </ul>
+                        </section>
+
+                        <section id="dates" style="margin-top: 40px;">
+                            <h2>Important Dates</h2>
+                            <p>Key dates for the 2025 academic year admissions:</p>
+                            <ul style="margin-left: 20px; margin-top: 15px;">
+                                <li><strong>August 1,:</strong> Admissions open</li>
+                                <li><strong>April 30,:</strong> Application deadline</li>                              
+                                <li><strong>Apri 30:</strong> Admission deadline</li>
+                                <li><strong>April 30,:</strong> Registration deadline</li>
+                              
+                            </ul>
+                        </section>
+
+                        <section id="fees" style="margin-top: 40px;">
+                            <h2>Fee Structure</h2>
+                            <p>Our fee structure goes as follows:</p>
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                                <tr style="background-color: var(--maroon); color: white;">
+                                    <th style="padding: 12px; text-align: left;">Item</th>
+                                    <th style="padding: 12px; text-align: left;">Amount (ZAR)</th>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #ddd;">
+                                    <td style="padding: 12px;">Registration Fee (once-off)</td>
+                                    <td style="padding: 12px;">100</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #ddd;">
+                                    <td style="padding: 12px;">Textbooks and Stationery</td>
+                                    <td style="padding: 12px;">Free (if you lost the Textbook R350)</td>
+                                
+                            </table>
+                            <p style="margin-top: 15px;">Payment plans are available. Please contact our finance office for more information.</p>
+                        </section>
+
+                        <section id="uniform" style="margin-top: 40px;">
+                            <h2>School Uniform</h2>
+                            <p>All students are required to wear the official school uniform. Our uniform colors are maroon and gold, representing our school colors with pride.</p>
+                            
+                            <div class="uniform-grid">
+                                <div class="uniform-item">
+                                    <img >
+                                    <h3>Matric Blazer</h3>
+                                    <p>ZAR 700</p>
+                                </div>
+                                
+                                <div class="uniform-item">
+                                    <img src="https://placehold.co/300x400/800000/D4AF37?text=School+Jersey&font=montserrat" alt="School Jersey">
+                                    <h3>School Jersey</h3>
+                                    <p>ZAR 220</p>
+                                </div>
+                                
+                                <div class="uniform-item">
+                                    <img src="https://placehold.co/300x400/800000/D4AF37?text=School+Tie&font=montserrat" alt="School Tie">
+                                    <h3>School Tie</h3>
+                                    <p>ZAR 130</p>
+                                </div>
+                                                            
+                                </div>
+                            </div>
+                            
+                            <p style="margin-top: 20px;">Uniforms can be purchased at the school store or any other out store selling the correct school uniform.</p>
+                        </section>                                                
+                        <section id="apply" style="margin-top: 40px;">
+                            <h2>Apply Now</h2>
+                            <p>To begin the application process, please complete the online application form below  admissions office.</p>
+                            
+                            <div class="form-container" style="margin-top: 30px;">
+                                <h3>Online Application Form</h3>
+                                <form id="application-form">
+                                    <div class="form-group">
+                                        <label for="app-name">Student Full Name *</label>
+                                        <input type="text" id="app-name" class="form-control" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="app-surname">Student Surname *</label>
+                                        <input type="text" id="app-surname" class="form-control" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="app-dob">Date of Birth *</label>
+                                        <input type="date" id="app-dob" class="form-control" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="app-grade">Grade Applying For *</label>
+                                        <select id="app-grade" class="form-control" required>
+                                            <option value="">Select Grade</option>
+                                            <option value="8">Grade 8</option>
+                                            <option value="9">Grade 9</option>
+                                            <option value="10">Grade 10</option>
+                                            <option value="11">Grade 11</option>
+                                            <option value="12">Grade 12</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="app-parent">Parent/Guardian Name *</label>
+                                        <input type="text" id="app-parent" class="form-control" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="app-email">Email Address *</label>
+                                        <input type="email" id="app-email" class="form-control" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="app-phone">Phone Number *</label>
+                                        <input type="tel" id="app-phone" class="form-control" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="app-address">Physical Address *</label>
+                                        <textarea id="app-address" class="form-control" required></textarea>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="app-current">Current School</label>
+                                        <input type="text" id="app-current" class="form-control">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="app-message">Additional Information</label>
+                                        <textarea id="app-message" class="form-control"></textarea>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="checkbox" required> I certify that the information provided is accurate and complete
+                                        </label>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn">Submit Application</button>
+                                    <button type="button" id="download-form" class="btn" style="background-color: var(--gold); color: var(--maroon);">Download Form</button>
+                                </form>
+                            </div>
+                            
+                            <div id="form-message" style="margin-top: 20px; display: none; padding: 15px; border-radius: 4px;"></div>
+                            
+                            <p style="margin-top: 30px;">For more information about admissions, please contact our admissions office:</p>
+                            <p><strong>Email:</strong> 600100655kelediss@gmail.com</p>
+                            <p><strong>Phone:</strong> 071 377 3417</p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- News & Events Page Content -->
+        <div id="news-page" class="page-content" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>News & Events</h1>
+                    <p>Stay updated with school activities</p>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="content-grid">
+                    <div class="sidebar">
+                        <h3>Categories</h3>
+                        <ul>
+                            <li><a href="#all-news">All News</a></li>
+                            <li><a href="#events">Upcoming Events</a></li>
+                            <li><a href="#achievements">Achievements</a></li>
+                            <li><a href="#announcements">Announcements</a></li>
+                            <li><a href="#environment">Environmental Club</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="main-content">
+                        <section id="all-news">
+                            <h2>Latest News</h2>
+                            
+                            <div class="news-grid">
+                                <div class="news-card">
+                                    <div class="news-img">
+                                        <i class="fas fa-trophy"></i>
+                                    </div>
+                                    <div class="news-content">
+                                        <span class="news-date">October 15, 2023</span>
+                                        <h3>Academic & Sports Achievements</h3>
+                                        <p>Our students won multiple awards in both academic and sports competitions, showcasing their diverse talents.</p>
+                                        <a href="#" class="btn">Read More</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="news-card">
+                                    <div class="news-img">
+                                        <i class="fas fa-tree"></i>
+                                    </div>
+                                    <div class="news-content">
+                                        <span class="news-date">October 10, 2023</span>
+                                        <h3>Environmental Club Initiative</h3>
+                                        <p>Our Environmental Club launched a community clean-up campaign and planted 50 trees in the school grounds.</p>
+                                        <a href="#" class="btn">Read More</a>
+                                    </div>
+                                </div>
+                                                                
+                        <section id="announcements" style="margin-top: 40px;">
+                            <h2>Important Announcements</h2>
+                            
+                            <div class="news-grid">
+                                <div class="news-card">
+                                    <div class="news-img">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                    </div>
+                                    <div class="news-content">                                                                             
+                                        <h3>Term Dates 2026</h3>
+                                        <p>The term dates for the 2026 academic year have been published. Please check the school calendar.</p>
+                                        <a href="#" class="btn">Read More</a>
+                                    </div>
+                                </div>                                                            
+               
+                        </section>
+
+                        <section id="environment" style="margin-top: 40px;">
+                            <h2>Environmental Club Activities</h2>
+                            
+                            <div class="news-grid">
+                                <div class="news-card">
+                                    <div class="news-img">
+                                        <i class="fas fa-recycle"></i>
+                                    </div>
+                                    <div class="news-content">
+                                        <span class="news-date">January, 2024</span>
+                                        <h3>Recycling Program Launch</h3>
+                                        <p>Our Environmental Club has launched a school-wide recycling program to reduce waste.</p>
+                                        <a href="#" class="btn">Read More</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="news-card">
+                                    <div class="news-img">
+                                        <i class="fas fa-seedling"></i>
+                                    </div>
+                                    <div class="news-content">
+                                        <span class="news-date">September 20, 2025</span>
+                                        <h3>School Garden Project</h3>
+                                        <p>Students have started a vegetable garden to promote sustainable food practices.</p>
+                                        <a href="#" class="btn">Read More</a>
+                                    </div>
+                                </div>                                                               
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- School Calender-page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Calendar - Keledi Secondary School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #800000;
+            --gold: #D4AF37;
+            --light-gold: #F1E5AC;
+            --white: #FFFFFF;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--maroon);
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            background-color: var(--maroon);
+            color: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            color: var(--white);
+        }
+        
+        .page-content {
+            min-height: 60vh;
+            padding: 40px 0;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .sidebar {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .sidebar h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold);
+        }
+        
+        .sidebar ul {
+            list-style: none;
+        }
+        
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar ul li a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 8px 10px;
+            border-radius: 4px;
+        }
+        
+        .sidebar ul li a:hover {
+            background-color: var(--maroon);
+            color: var(--white);
+        }
+        
+        .main-content {
+            padding: 20px;
+        }
+        
+        .calendar-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-nav-btn {
+            background-color: var(--maroon);
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .calendar-nav-btn:hover {
+            background-color: var(--gold);
+            color: var(--maroon);
+        }
+        
+        .calendar {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        .calendar th {
+            background-color: var(--maroon);
+            color: var(--white);
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .calendar td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            height: 100px;
+            vertical-align: top;
+            position: relative;
+        }
+        
+        .calendar .other-month {
+            background-color: var(--light-gray);
+            color: #999;
+        }
+        
+        .calendar .today {
+            background-color: var(--light-gold);
+        }
+        
+        .day-number {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .event {
+            background-color: var(--maroon);
+            color: var(--white);
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-bottom: 3px;
+            display: block;
+            cursor: pointer;
+        }
+        
+        .event:hover {
+            background-color: var(--gold);
+            color: var(--maroon);
+        }
+        
+        .event-details {
+            display: none;
+            position: absolute;
+            background-color: var(--white);
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+            z-index: 10;
+            width: 200px;
+        }
+        
+        .event:hover .event-details {
+            display: block;
+        }
+        
+        .term-dates {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .term-dates h3 {
+            margin-bottom: 15px;
+        }
+        
+        .term-list {
+            list-style: none;
+        }
+        
+        .term-list li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .term-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: var(--maroon);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .download-btn:hover {
+            background-color: var(--gold);
+            color: var(--maroon);
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar td {
+                height: 80px;
+                padding: 5px;
+            }
+            
+            .event {
+                font-size: 0.7rem;
+                padding: 2px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- School Calendar Page Header -->
+  <div  
+    <div class="School Calendar page-header">
+        <div class="container">
+            <h1>School Calendar</h1>
+            <p>Important dates and events for the academic year</p>
+        </div>
+    </div>
+
+    <!-- School Calendar Page Content -->
+    <div class="School Calendar page-content">
+        <div class="container">
+            <div class="content-grid">
+                <div class="sidebar">
+                    <h3>Calendar</h3>
+                    <ul>
+                        <li><a href="#term-dates">Term Dates</a></li>
+                        <li><a href="#january">January</a></li>
+                        <li><a href="#february">February</a></li>
+                        <li><a href="#march">March</a></li>
+                        <li><a href="#april">April</a></li>
+                        <li><a href="#may">May</a></li>
+                        <li><a href="#june">June</a></li>
+                        <li><a href="#july">July</a></li>
+                        <li><a href="#august">August</a></li>
+                        <li><a href="#september">September</a></li>
+                        <li><a href="#october">October</a></li>
+                        <li><a href="#november">November</a></li>
+                        <li><a href="#december">December</a></li>
+                    </ul>
+                </div>
+
+                <div class="main-content">
+                    <!-- Term Dates Section -->
+                    <section id="term-dates" class="term-dates">
+                        <h2>2024 Academic Term Dates</h2>
+                        <ul class="term-list">
+                            <li><strong>Term 1:</strong> January 15 - March 27</li>
+                            <li><strong>Term 2:</strong> April 8 - June 19</li>
+                            <li><strong>Term 3:</strong> July 8 - September 19</li>
+                            <li><strong>Term 4:</strong> October 1 - December 5</li>
+                        </ul>
+                       
+                    </section>
+
+                    <!-- Calendar Navigation -->
+                    <div class="calendar-navigation">
+                        <button class="calendar-nav-btn" id="prev-month"><i class="fas fa-chevron-left"></i> Previous Month</button>
+                        <h2 id="current-month">January 2024</h2>
+                        <button class="calendar-nav-btn" id="next-month">Next Month <i class="fas fa-chevron-right"></i></button>
+                    </div>
+
+                    <!-- Calendar -->
+                    <table class="calendar">
+                        <thead>
+                            <tr>
+                                <th>Sun</th>
+                                <th>Mon</th>
+                                <th>Tue</th>
+                                <th>Wed</th>
+                                <th>Thu</th>
+                                <th>Fri</th>
+                                <th>Sat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calendar-body">
+                            <!-- Calendar will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+
+                    <!-- Upcoming Events -->
+                    <section>
+                        <h2>Upcoming Events</h2>
+                        <div class="event-list">
+                            <div class="event-item">
+                                <h4>January 15: First Day of Term 1</h4>
+                                <p>All students return for the start of the new academic year.</p>
+                            </div>
+                            <div class="event-item">
+                                <h4>January 26: Sports Day</h4>
+                                <p>Annual inter-house sports competition at the school field.</p>
+                            </div>
+                            <div class="event-item">
+                                <h4>February 14: Valentine's Day Concert</h4>
+                                <p>Music department performance in the school auditorium.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Current date
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+            
+            // Month names
+            const months = ["January", "February", "March", "April", "May", "June", 
+                           "July", "August", "September", "October", "November", "December"];
+            
+            // Events data (sample events)
+            const events = {
+                "2024-01-15": { title: "First Day of Term 1", description: "All students return for the start of the new academic year." },
+                "2024-01-26": { title: "Sports Day", description: "Annual inter-house sports competition at the school field." },
+                "2024-02-14": { title: "Valentine's Day Concert", description: "Music department performance in the school auditorium." },
+                "2024-03-21": { title: "Human Rights Day", description: "School closed for public holiday." },
+                "2024-04-08": { title: "First Day of Term 2", description: "Students return for the start of Term 2." },
+                "2024-05-10": { title: "Parent-Teacher Conference", description: "Meeting between parents and teachers to discuss student progress." },
+                "2024-06-16": { title: "Youth Day", description: "School closed for public holiday." },
+                "2024-07-08": { title: "First Day of Term 3", description: "Students return for the start of Term 3." },
+                "2024-08-09": { title: "Women's Day", description: "School closed for public holiday." },
+                "2024-09-24": { title: "Heritage Day", description: "Cultural celebration at school." },
+                "2024-10-01": { title: "First Day of Term 4", description: "Students return for the start of Term 4." },
+                "2024-11-01": { title: "Examinations Begin", description: "End-of-year examinations start for all grades." },
+                "2024-12-05": { title: "Last Day of School", description: "School closes for the year-end break." }
+            };
+            
+            // Function to generate calendar
+            function generateCalendar(month, year) {
+                // Update current month and year display
+                document.getElementById('current-month').textContent = `${months[month]} ${year}`;
+                
+                // Get first day of month
+                const firstDay = new Date(year, month, 1);
+                // Get last day of month
+                const lastDay = new Date(year, month + 1, 0);
+                // Get number of days in month
+                const daysInMonth = lastDay.getDate();
+                
+                // Get day of week for first day
+                let firstDayIndex = firstDay.getDay();
+                
+                // Get today's date
+                const today = new Date();
+                
+                // Calendar body element
+                const calendarBody = document.getElementById('calendar-body');
+                calendarBody.innerHTML = '';
+                
+                // Create calendar cells
+                let date = 1;
+                for (let i = 0; i < 6; i++) {
+                    // Create a table row
+                    const row = document.createElement('tr');
+                    
+                    // Create individual cells
+                    for (let j = 0; j < 7; j++) {
+                        if (i === 0 && j < firstDayIndex) {
+                            // Previous month
+                            const cell = document.createElement('td');
+                            cell.classList.add('other-month');
+                            const prevMonth = month === 0 ? 11 : month - 1;
+                            const prevYear = month === 0 ? year - 1 : year;
+                            const prevMonthDays = new Date(prevYear, prevMonth + 1, 0).getDate();
+                            cell.textContent = prevMonthDays - firstDayIndex + j + 1;
+                            row.appendChild(cell);
+                        } else if (date > daysInMonth) {
+                            // Next month
+                            const cell = document.createElement('td');
+                            cell.classList.add('other-month');
+                            cell.textContent = date - daysInMonth;
+                            row.appendChild(cell);
+                            date++;
+                        } else {
+                            // Current month
+                            const cell = document.createElement('td');
+                            
+                            // Check if today
+                            if (date === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                                cell.classList.add('today');
+                            }
+                            
+                            // Add day number
+                            const dayNumber = document.createElement('div');
+                            dayNumber.classList.add('day-number');
+                            dayNumber.textContent = date;
+                            cell.appendChild(dayNumber);
+                            
+                            // Add events if any
+                            const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
+                            if (events[dateStr]) {
+                                const event = document.createElement('div');
+                                event.classList.add('event');
+                                event.textContent = events[dateStr].title;
+                                
+                                const eventDetails = document.createElement('div');
+                                eventDetails.classList.add('event-details');
+                                eventDetails.innerHTML = `<strong>${events[dateStr].title}</strong><p>${events[dateStr].description}</p>`;
+                                
+                                event.appendChild(eventDetails);
+                                cell.appendChild(event);
+                            }
+                            
+                            row.appendChild(cell);
+                            date++;
+                        }
+                    }
+                    
+                    // Append row to calendar body
+                    calendarBody.appendChild(row);
+                    
+                    // Stop making rows if we've run out of days
+                    if (date > daysInMonth) {
+                        break;
+                    }
+                }
+            }
+            
+            // Initial calendar generation
+            generateCalendar(currentMonth, currentYear);
+            
+            // Next month button
+            document.getElementById('next-month').addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                generateCalendar(currentMonth, currentYear);
+            });
+            
+            // Previous month button
+            document.getElementById('prev-month').addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                generateCalendar(currentMonth, currentYear);
+            });
+        });
+    </script>
+</body>
+</html>
+</div>
+      <!-- Gallery Page Content -->
+        <div id="gallery-page" class="page-content" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Gallery</h1>
+                    <p>Visual highlights from our school community</p>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="content-grid">
+                    <div class="sidebar">
+                        <h3>Categories</h3>
+                        <ul>
+                            <li><a href="#all">All Photos</a></li>
+                            <li><a href="#events">Events</a></li>
+                            <li><a href="#sports">Sports</a></li>
+                            <li><a href="#academics">Academics</a></li>
+                            <li><a href="#facilities">Facilities</a></li>
+                            <li><a href="#environment">Environmental Club</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="main-content">
+                        <section id="all">
+                            <h2>Photo Gallery</h2>
+                            
+                            <div class="gallery-grid">
+                                <div class="gallery-item">
+                                    <img src="20250830_195040.jpg" alt="School Emblem">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src='IMG-20250726-WA0023.jpg'>
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="IMG-20250803-WA0027.jpg" alt="Rockery project">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Basketball Game">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Library">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Art Class">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Music Class">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1462536943532-57a629f6cc60?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Graduation">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="School Event">
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="events" style="margin-top: 40px;">
+                            <h2>Events Gallery</h2>
+                            
+                            <div class="gallery-grid">
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cultural Day">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1462536943532-57a629f6cc60?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Graduation Ceremony">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Science Fair">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Parent-Teacher Meeting">
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="sports" style="margin-top: 40px;">
+                            <h2>Sports Gallery</h2>
+                            
+                            <div class="gallery-grid">
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Basketball">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Soccer">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Athletics">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Swimming">
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="academics" style="margin-top: 40px;">
+                            <h2>Academics Gallery</h2>
+                            
+                            <div class="gallery-grid">
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Classroom">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Science Lab">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Library">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Art Class">
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="facilities" style="margin-top: 40px;">
+                            <h2>Facilities Gallery</h2>
+                            
+                            <div class="gallery-grid">
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="School Building">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Computer Lab">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Music Room">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Auditorium">
+                                </div>
+                            </div>
+                        </section>
+
+                        <section id="environment" style="margin-top: 40px;">
+                            <h2>Environmental Club Gallery</h2>
+                            
+                            <div class="gallery-grid">
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tree Planting">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Recycling Project">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1597640473925-93d18a56c6a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="School Garden">
+                                </div>
+                                
+                                <div class="gallery-item">
+                                    <img src="https://images.unsplash.com/photo-1589923188937-cb64779f4abe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Clean-up Campaign">
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page Content -->
+        <div id="contact-page" class="page-content" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Contact Us</h1>
+                    <p>Get in touch with our school</p>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="content-grid">
+                    <div class="sidebar">
+                        <h3>Contact Info</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 0838 Kgale Section, Phokeng</p>
+                        <p><i class="fas fa-phone"></i> 071 377 3417</p>
+                        <p><i class="fas fa-envelope"></i> 600100655kelediss@gmail.com </p>
+                        
+                        <h3 style="margin-top: 30px;">Office Hours</h3>
+                        <p>Monday - Friday: 8:00 AM - 4:00 PM</p>
+                        <p>Saturday:Closed</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+
+                    <div class="main-content">
+                        <h2>Send Us a Message</h2>
+                        <p>We'd love to hear from you. Please fill out the form below and we'll get back to you as soon as possible.</p>
+                        
+                        <form id="contact-form" style="margin-top: 30px;">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <select id="subject" class="form-control" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="admissions">Admissions Inquiry</option>
+                                    <option value="academics">Academic Programs</option>
+                                    <option value="administration">Administration</option>
+                                    <option value="general">General Information</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                        
+                        <div id="contact-message" style="margin-top: 20px; display: none; padding: 15px; border-radius: 4px;"></div>
+                        
+                        <div style="margin-top: 40px;">
+                            <h2>Location Map</h2>
+                            <div style="width: 100%; height: 300px; background-color: var(--light-gray); display: flex; align-items: center; justify-content: center; margin-top: 20px; border-radius: 8px;">
+                                <i class="fas fa-map-marker-alt" style="font-size: 3rem; color: var(--maroon);"></i>
+                                <p style="margin-left: 15px;">0838 Kgale Section, Phokeng, South Africa</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+ </main>
+             <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 0838 Kgale Section, Phokeng</p>
+                    <p><i class="fas fa-phone"></i> 071 377 3417</p>
+                    <p><i class="fas fa-envelope"></i> 600100655kelediss@gmail.com</p>
+                                                                                                                                                 
+                      <div class="social-icons">
+                        <a href="https://www.facebook.com/profile.php?id=100064014344134"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                                
+
+                                              
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter to receive updates about school events and news.</p>
+                    <form style="margin-top: 15px;">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email Address" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025<body><body></body></body> Keledi Secondary School. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+       <script>
+        // Mobile navigation toggle
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        // Simple client-side routing
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all navigation links
+            const navLinks = document.querySelectorAll('nav a');
+            
+            // Add click event listeners to all navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get the page ID from the href attribute
+                    const pageId = this.getAttribute('href');
+                    
+                    // Hide all pages
+                    document.querySelectorAll('.page-content').forEach(page => {
+                        page.style.display = 'none';
+                    });
+                    
+                    // Show the selected page
+                    if (pageId && pageId.startsWith('#')) {
+                        const targetPage = document.querySelector(pageId);
+                        if (targetPage) {
+                            targetPage.style.display = 'block';
+                        }
+                    }
+                    
+                    // Update active class in navigation
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Handle internal page links
+            document.querySelectorAll('.sidebar a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId && targetId.startsWith('#')) {
+                        const targetElement = document.querySelector(targetId);
+                        
+                        if (targetElement) {
+                            // Find the parent page content
+                            const pageContent = targetElement.closest('.page-content');
+                            if (pageContent) {
+                                // Show the page if it's hidden
+                                pageContent.style.display = 'block';
+                                
+                                // Scroll to the target element
+                                window.scrollTo({
+                                    top: targetElement.offsetTop - 100,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+    
+</body>
+</html>
